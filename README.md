@@ -24,11 +24,36 @@ Prefer to press first? Click-and-slide works too. Press down on an edge strip, h
 
 ## Requirements
 
-- Apple silicon Mac, macOS 14 Sonoma or later
+- Apple silicon Mac (M1 or later), macOS 14 Sonoma or later
 - Built-in Force Touch trackpad or a Magic Trackpad
-- Xcode command line tools to build (`xcode-select --install`)
 
 ## Install
+
+### One line (easiest)
+
+Open **Terminal** (press ⌘ Space, type *Terminal*, press Return), paste this and press Return:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/yahzoheir/margin/main/install.sh | bash
+```
+
+It downloads the latest release into `/Applications` and opens it. You won't get the "can't verify" warning, because files downloaded with `curl` skip that check. [Read the script](install.sh) first if you like; it's short. Run the same line again any time to update.
+
+### Download
+
+1. Download **Margin.zip** from [Releases](https://github.com/yahzoheir/margin/releases/latest), unzip it, and drag **Margin.app** into **Applications**.
+2. Open Margin. The first time, macOS says it *can't verify* the app, because Margin isn't signed with a paid Apple developer account. Click **Done** (not Move to Trash).
+3. Open **System Settings → Privacy & Security**, scroll down, click **Open Anyway** next to "Margin was blocked", and confirm.
+
+### Last step: allow Accessibility
+
+Turn on **Margin** in **System Settings → Privacy & Security → Accessibility**. Margin picks up the permission by itself within a couple of seconds. Then slide a finger along the right edge of your trackpad.
+
+> Margin still works without Accessibility. Volume and brightness change directly, but you won't see Apple's popup, and corner shortcuts, video scrubbing and click-and-slide need the permission.
+
+### Build from source
+
+Needs the Xcode command line tools (`xcode-select --install`).
 
 ```bash
 git clone https://github.com/yahzoheir/margin.git
@@ -36,10 +61,6 @@ cd margin
 ./scripts/make-signing-cert.sh      # once: lets macOS remember Margin's permission across rebuilds
 ./scripts/build-app.sh --install    # builds Margin.app, copies it to /Applications and opens it
 ```
-
-Then turn on **Margin** in **System Settings → Privacy & Security → Accessibility**. Margin picks up the permission by itself within a couple of seconds.
-
-> Margin still works without Accessibility. Volume and brightness change directly, but you won't see Apple's popup, and corner shortcuts, video scrubbing and click-and-slide need the permission.
 
 ## Settings
 
@@ -98,7 +119,7 @@ Each slide logs its zone, the number of steps and the worst touch-to-action dela
 
 ## Uninstall
 
-Quit Margin from its menu, then delete `/Applications/Margin.app` and `~/Library/Application Support/Margin`.
+Quit Margin from its menu, then delete `Margin.app` (in `/Applications`, or `~/Applications` if the installer put it there) and `~/Library/Application Support/Margin`.
 
 ## License
 
