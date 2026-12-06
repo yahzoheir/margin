@@ -20,26 +20,26 @@ fi
 
 # /Applications if we can write to it, otherwise ~/Applications (no admin password needed).
 DEST="/Applications"
-if [[ ! -w "$DEST" ]]; then
-  DEST="$HOME/Applications"
-  mkdir -p "$DEST"
+if [[ ! -w "${DEST}" ]]; then
+  DEST="${HOME}/Applications"
+  mkdir -p "${DEST}"
 fi
 
 TMP="$(mktemp -d)"
-trap 'rm -rf "$TMP"' EXIT
+trap 'rm -rf "${TMP}"' EXIT
 
 echo "→ Downloading Margin…"
-curl -fsSL "$URL" -o "$TMP/Margin.zip"
-ditto -x -k "$TMP/Margin.zip" "$TMP"
-[[ -d "$TMP/Margin.app" ]] || { echo "✗ Download didn't contain Margin.app" >&2; exit 1; }
+curl -fsSL "${URL}" -o "${TMP}/Margin.zip"
+ditto -x -k "${TMP}/Margin.zip" "${TMP}"
+[[ -d "${TMP}/Margin.app" ]] || { echo "✗ Download didn't contain Margin.app" >&2; exit 1; }
 
-echo "→ Installing to $DEST…"
+echo "→ Installing to ${DEST}…"
 pkill -x Margin 2>/dev/null && sleep 1 || true
-rm -rf "$DEST/Margin.app"
-ditto "$TMP/Margin.app" "$DEST/Margin.app"
-xattr -dr com.apple.quarantine "$DEST/Margin.app" 2>/dev/null || true
+rm -rf "${DEST}/Margin.app"
+ditto "${TMP}/Margin.app" "${DEST}/Margin.app"
+xattr -dr com.apple.quarantine "${DEST}/Margin.app" 2>/dev/null || true
 
-open "$DEST/Margin.app"
+open "${DEST}/Margin.app"
 echo "✓ Margin is running. Look for the dashed rectangle in your menu bar."
 echo
 echo "Last step: turn on Margin in System Settings → Privacy & Security → Accessibility."
